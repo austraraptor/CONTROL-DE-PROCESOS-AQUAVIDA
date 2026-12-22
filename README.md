@@ -13,13 +13,16 @@ con parámetros realistas para una planta de unas 15 000 botellas por día.
 
 ## Variables
 
-| Código | Variable | Unidad | Especificación | Gráfico de control |
-|---|---|---|---|---|
-| V1 | Volumen de llenado | ml | 500 ± 5 (495–505) | X-barra y R, EWMA |
-| V2 | Presión del tanque de alimentación | bar | 1,50 ± 0,20 | I-MR |
-| V3 | Velocidad de la línea | botellas/min | 20 ± 2 | I-MR |
-| V4 | Botellas no conformes (defecto mayor) | proporción | meta ≤ 3 % | p (n variable) |
-| V5 | Defectos menores de presentación (25 botellas) | n.º de defectos | — | c |
+Tres **variables principales** (continuas, medidas en la llenadora) y dos **variables complementarias**
+(atributos de la inspección visual del producto terminado).
+
+| Código | Variable | Clasificación | Unidad | Especificación | Gráfico de control |
+|---|---|---|---|---|---|
+| V1 | Volumen de llenado | Principal | ml | 500 ± 5 (495–505) | X-barra y R, EWMA |
+| V2 | Presión del tanque de alimentación | Principal | bar | 1,50 ± 0,20 | I-MR |
+| V3 | Velocidad de la línea | Principal | botellas/min | 20 ± 2 | I-MR |
+| V4 | Botellas no conformes (defecto mayor) | Complementaria | proporción | meta ≤ 3 % | p (n variable) |
+| V5 | Defectos menores de presentación (25 botellas) | Complementaria | n.º de defectos | — | c |
 
 ## Contenido
 
@@ -34,10 +37,20 @@ CONTROL-DE-PROCESOS-AQUAVIDA/
 │   ├── V2_V3_presion_velocidad.csv      # 160 lecturas cada 30 minutos
 │   ├── V4_V5_inspeccion_atributos.csv   # 80 inspecciones horarias
 │   └── resultados.json                  # límites, pruebas y capacidad
-└── figuras/                     # las 13 figuras del informe
+├── figuras/                     # las 13 figuras del informe
+└── dashboard/
+    └── Tablero_CEP_AquaVida.html        # tablero interactivo (se abre en el navegador, sin internet)
 ```
 
 Base de datos: **640 registros** (Fase I: días 1–3, subgrupos 1–48; Fase II: días 4–5, subgrupos 49–80).
+
+## Tablero interactivo
+
+El archivo `dashboard/Tablero_CEP_AquaVida.html` presenta los resultados del trabajo en 6 pestañas: resumen,
+variables y datos, diagnóstico, gráficos de control, capacidad, y causas y acciones. Para usarlo, descárgalo
+y ábrelo con doble clic en cualquier navegador.
+
+**Autor del tablero:** David León Callohuanca Condori
 
 ## Cómo reproducir
 
