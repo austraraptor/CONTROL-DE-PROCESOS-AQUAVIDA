@@ -1,0 +1,469 @@
+{
+ "conteos": {
+  "volumen": 400,
+  "lecturas": 160,
+  "inspecciones": 80,
+  "total": 640,
+  "botellas_inspeccionadas": 3889,
+  "botellas_c": 2000
+ },
+ "xr": {
+  "ini": {
+   "xbb": 500.347,
+   "rb": 5.506,
+   "lsc_x": 503.524,
+   "lic_x": 497.17,
+   "lsc_r": 11.64,
+   "lic_r": 0.0,
+   "sigma": 2.367
+  },
+  "dep": {
+   "xbb": 500.515,
+   "rb": 5.396,
+   "lsc_x": 503.628,
+   "lic_x": 497.401,
+   "lsc_r": 11.406,
+   "lic_r": 0.0,
+   "sigma": 2.32
+  },
+  "rev_f2": {
+   "xbb": 500.457,
+   "rb": 2.931,
+   "lsc_x": 502.148,
+   "lic_x": 498.766,
+   "lsc_r": 6.197,
+   "lic_r": 0.0,
+   "sigma": 1.26
+  },
+  "excluidos": [
+   29,
+   37
+  ],
+  "n_dep": 46,
+  "f2_fuera_x": [],
+  "f2_racha_x": [],
+  "f2_tend_x": [],
+  "f2_fuera_r": [],
+  "f2_racha_r": [
+   49,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   69,
+   70,
+   71,
+   72,
+   73,
+   74,
+   75,
+   76,
+   77,
+   78,
+   79,
+   80
+  ],
+  "f2_tend_r": [],
+  "med_f2": 500.46,
+  "rb_f2": 2.93,
+  "detalle_excl": {
+   "29": {
+    "media": 497.08,
+    "rango": 11.2,
+    "hora": "18:30",
+    "fecha": "24/11/2026"
+   },
+   "37": {
+    "media": 495.9,
+    "rango": 4.9,
+    "hora": "10:30",
+    "fecha": "25/11/2026"
+   }
+  }
+ },
+ "pres": {
+  "ini": {
+   "xb": 1.4883,
+   "mrb": 0.0596,
+   "lsc": 1.6468,
+   "lic": 1.3299,
+   "lsc_mr": 0.1946,
+   "sigma": 0.0528
+  },
+  "dep": {
+   "xb": 1.4957,
+   "mrb": 0.0536,
+   "lsc": 1.6383,
+   "lic": 1.3532,
+   "lsc_mr": 0.1751,
+   "sigma": 0.0475
+  },
+  "excluidas": [
+   27,
+   28
+  ],
+  "f2_fuera": [],
+  "f2_racha": [],
+  "f2_tend": [],
+  "f2_fuera_mr": [],
+  "med_f2": 1.501,
+  "sd_f2": 0.035,
+  "mr_altos": [
+   27,
+   29
+  ]
+ },
+ "vel": {
+  "ini": {
+   "xb": 20.1688,
+   "mrb": 0.8242,
+   "lsc": 22.3611,
+   "lic": 17.9764,
+   "lsc_mr": 2.6927,
+   "sigma": 0.7307
+  },
+  "dep": {
+   "xb": 19.9717,
+   "mrb": 0.7556,
+   "lsc": 21.9815,
+   "lic": 17.962,
+   "lsc_mr": 2.4684,
+   "sigma": 0.6698
+  },
+  "excluidas": [
+   73,
+   74,
+   75,
+   76
+  ],
+  "f2_fuera": [],
+  "f2_racha": [],
+  "f2_tend": [],
+  "f2_fuera_mr": [],
+  "med_f2": 19.986,
+  "sd_f2": 0.435,
+  "mr_altos": [
+   73,
+   77,
+   80,
+   81
+  ]
+ },
+ "p": {
+  "pb0": 0.0382,
+  "pbk": 0.0291,
+  "excluidos": [
+   14,
+   29,
+   35
+  ],
+  "f2_fuera": [],
+  "f2_racha": [],
+  "pb_f2": 0.0225,
+  "lsc_med": 0.1018,
+  "n_min": 40,
+  "n_max": 60,
+  "n_med": 48.6,
+  "det": {
+   "14": {
+    "d": 7,
+    "n": 40
+   },
+   "29": {
+    "d": 9,
+    "n": 46
+   },
+   "35": {
+    "d": 9,
+    "n": 42
+   }
+  }
+ },
+ "c": {
+  "cb0": 3.458,
+  "cbk": 3.319,
+  "lsc": 8.785,
+  "lic": 0.0,
+  "lsc0": 9.037,
+  "excluidos": [
+   22
+  ],
+  "f2_fuera": [],
+  "f2_racha": [],
+  "cb_f2": 2.812,
+  "det": {
+   "22": 10
+  }
+ },
+ "ewma": {
+  "lam": 0.2,
+  "L": 3.0,
+  "mu0": 500.515,
+  "sx": 1.0374,
+  "primera": null,
+  "senales": [],
+  "lsc_asint": 501.552,
+  "lic_asint": 499.477
+ },
+ "pruebas": {
+  "volumen": {
+   "sw_f1": 0.619,
+   "sw_f2": 0.389,
+   "n_f1": 230,
+   "n_f2": 160
+  },
+  "presion": {
+   "sw_f1": 0.353,
+   "sw_f2": 0.291,
+   "n_f1": 94,
+   "n_f2": 64
+  },
+  "velocidad": {
+   "sw_f1": 0.591,
+   "sw_f2": 0.141,
+   "n_f1": 92,
+   "n_f2": 64
+  },
+  "independencia": {
+   "ac1_f1": -0.048,
+   "ac1_f2": 0.055,
+   "lim_f1": 0.295,
+   "lim_f2": 0.354,
+   "runs_p_f1": 0.371,
+   "runs_p_f2": 1.0
+  },
+  "homogeneidad": {
+   "lev_f1": 0.479,
+   "lev_f2": 0.079,
+   "bart_f1": 0.428,
+   "bart_f2": 0.056,
+   "anova_f1": 1.576913204090701e-14,
+   "anova_f2": 0.148,
+   "medias_f1": {
+    "V1": 500.52,
+    "V2": 499.7,
+    "V3": 502.76,
+    "V4": 500.38,
+    "V5": 499.22
+   },
+   "medias_f2": {
+    "V1": 500.66,
+    "V2": 500.09,
+    "V3": 500.79,
+    "V4": 500.58,
+    "V5": 500.17
+   },
+   "sd_f1": {
+    "V1": 2.36,
+    "V2": 1.88,
+    "V3": 1.83,
+    "V4": 2.08,
+    "V5": 1.95
+   },
+   "sd_f2": {
+    "V1": 1.62,
+    "V2": 1.26,
+    "V3": 1.01,
+    "V4": 1.18,
+    "V5": 1.57
+   }
+  }
+ },
+ "corr": {
+  "r_pres": 0.499,
+  "p_pres": 0.0003071299716767508,
+  "r_vel": -0.505,
+  "p_vel": 0.0002516859756817639,
+  "pend_pres": 9.8,
+  "pend_vel": -0.66
+ },
+ "cap_vol": {
+  "f1": {
+   "media": 500.5148,
+   "s_cp": 2.3197,
+   "s_pp": 2.353,
+   "cp": 0.7185,
+   "cpk": 0.6445,
+   "pp": 0.7083,
+   "ppk": 0.6354,
+   "ppm": 35304.5557,
+   "cpk_ic": [
+    0.575,
+    0.724
+   ],
+   "ppk_ic": [
+    0.579,
+    0.708
+   ],
+   "fuera_obs": 3.913,
+   "bajo_obs": 0.4348,
+   "alto_obs": 3.4783,
+   "n": 230.0,
+   "z": 1.93
+  },
+  "f2": {
+   "media": 500.4569,
+   "s_cp": 1.2602,
+   "s_pp": 1.3609,
+   "cp": 1.3225,
+   "cpk": 1.2017,
+   "pp": 1.2246,
+   "ppk": 1.1127,
+   "ppm": 163.4963,
+   "cpk_ic": [
+    1.053,
+    1.378
+   ],
+   "ppk_ic": [
+    1.009,
+    1.266
+   ],
+   "fuera_obs": 0.0,
+   "bajo_obs": 0.0,
+   "alto_obs": 0.0,
+   "n": 160.0,
+   "z": 3.61
+  },
+  "fuera_f1_total": 4.58,
+  "n_f1_total": 240,
+  "bajo_f1_total": 3,
+  "alto_f1_total": 8,
+  "fuera_f2_n": 0
+ },
+ "cap_pres": {
+  "media": 1.4957,
+  "s_cp": 0.0475,
+  "s_pp": 0.048,
+  "cp": 1.4035,
+  "cpk": 1.3736,
+  "pp": 1.3875,
+  "ppk": 1.358,
+  "ppm": 27.402
+ },
+ "cap_pres_f2": {
+  "media": 1.5012,
+  "s_cp": 0.0379,
+  "s_pp": 0.0354,
+  "cp": 1.7612,
+  "cpk": 1.7502,
+  "pp": 1.8838,
+  "ppk": 1.8721,
+  "ppm": 0.1287
+ },
+ "cap_vel": {
+  "media": 19.9717,
+  "s_cp": 0.6698,
+  "s_pp": 0.6468,
+  "cp": 0.9953,
+  "cpk": 0.9813,
+  "pp": 1.0308,
+  "ppk": 1.0162,
+  "ppm": 2851.4319
+ },
+ "cap_vel_f2": {
+  "media": 19.9859,
+  "s_cp": 0.4461,
+  "s_pp": 0.4349,
+  "cp": 1.4945,
+  "cpk": 1.484,
+  "pp": 1.5328,
+  "ppk": 1.522,
+  "ppm": 7.4185
+ },
+ "pareto": {
+  "may": {
+   "Nivel bajo visible": 49,
+   "Tapa floja o mal enroscada": 36,
+   "Envase deformado": 17,
+   "Partícula o turbidez visible": 12,
+   "Etiqueta ausente o muy torcida": 10
+  },
+  "men": {
+   "Etiqueta desalineada leve": 91,
+   "Rayón en el envase": 57,
+   "Código de lote borroso": 47,
+   "Rebaba en la tapa": 34,
+   "Burbuja en la etiqueta": 27
+  },
+  "may_cum": {
+   "Nivel bajo visible": 39.5,
+   "Tapa floja o mal enroscada": 68.5,
+   "Envase deformado": 82.3,
+   "Partícula o turbidez visible": 91.9,
+   "Etiqueta ausente o muy torcida": 100.0
+  },
+  "men_cum": {
+   "Etiqueta desalineada leve": 35.5,
+   "Rayón en el envase": 57.8,
+   "Código de lote borroso": 76.2,
+   "Rebaba en la tapa": 89.5,
+   "Burbuja en la etiqueta": 100.0
+  }
+ },
+ "desc": {
+  "volumen": {
+   "n": 400,
+   "media": 500.391,
+   "sd": 2.135,
+   "min": 489.4,
+   "max": 506.9,
+   "cv": 0.43
+  },
+  "presion": {
+   "n": 160,
+   "media": 1.494,
+   "sd": 0.059,
+   "min": 1.1,
+   "max": 1.6,
+   "cv": 3.94
+  },
+  "velocidad": {
+   "n": 160,
+   "media": 20.096,
+   "sd": 0.929,
+   "min": 18.0,
+   "max": 25.1,
+   "cv": 4.62
+  },
+  "volumen_f1": {
+   "n": 240,
+   "media": 500.347,
+   "sd": 2.525,
+   "min": 489.4,
+   "max": 506.9,
+   "cv": 0.5
+  },
+  "volumen_f2": {
+   "n": 160,
+   "media": 500.457,
+   "sd": 1.361,
+   "min": 495.8,
+   "max": 503.6,
+   "cv": 0.27
+  },
+  "p": {
+   "insp": 3889,
+   "nc": 124,
+   "pct": 3.19
+  },
+  "c": {
+   "muestras": 80,
+   "defectos": 256,
+   "media": 3.2
+  }
+ }
+}
