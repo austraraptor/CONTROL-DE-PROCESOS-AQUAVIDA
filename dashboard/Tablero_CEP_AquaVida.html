@@ -150,6 +150,24 @@ window.dash = (function () {
 .aq-chu span.l{font-size:12px;color:var(--aq-muted)}
 .aq-band{display:flex;gap:6px;flex-wrap:wrap;font-size:12px;margin-top:6px}
 .aq-list{margin:0;padding-left:18px;font-size:14px;line-height:1.5}.aq-list li{margin-bottom:6px}
+.aq-fishwrap{overflow-x:auto}
+.aq-fish{display:block;width:100%;min-width:640px;height:auto}
+.aq-fish .sp{stroke:var(--aq-fg);stroke-width:3}
+.aq-fish .ar{fill:var(--aq-fg)}
+.aq-fish .hd{fill:color-mix(in srgb,var(--aq-red) 14%,transparent);stroke:var(--aq-red);stroke-width:2}
+.aq-fish .ht{font-size:17px;font-weight:600;fill:var(--aq-fg);font-family:inherit}
+.aq-fish .bn{stroke:var(--aq-muted);stroke-width:2}
+.aq-fish .bn.hit{stroke:var(--aq-red);stroke-width:2.5}
+.aq-fish .cb{fill:var(--aq-panel);stroke:var(--aq-line);stroke-width:1.5}
+.aq-fish .cb.hit{stroke:var(--aq-red);stroke-width:2}
+.aq-fish .ct{font-size:14px;font-weight:600;fill:var(--aq-blue);font-family:inherit}
+.aq-fish .ct.hit{fill:var(--aq-red)}
+.aq-fish .tk{stroke:var(--aq-muted);stroke-width:1.2}
+.aq-fish .tk.hit{stroke:var(--aq-red)}
+.aq-fish .cx{font-size:12.5px;fill:var(--aq-fg);font-family:inherit}
+.aq-fish .cx.hit{fill:var(--aq-red);font-weight:600}
+.aq-ishi{display:none}
+@media (max-width:620px){.aq-fishwrap{display:none}.aq-ishi{display:grid}}
 .aq-foot{color:var(--aq-muted);font-size:12px;margin-top:8px;line-height:1.5}
 @media print{.aq-tabs,.aq-seg{display:none}.aq-sec{break-before:page}.aq-sec:first-of-type{break-before:auto}}
 </style>
@@ -170,6 +188,7 @@ window.dash = (function () {
     <button class="aq-tab" role="tab" aria-selected="false" aria-controls="control" value="control"><span class="aq-k">4</span>Gráficos de control</button>
     <button class="aq-tab" role="tab" aria-selected="false" aria-controls="capacidad" value="capacidad"><span class="aq-k">5</span>Capacidad</button>
     <button class="aq-tab" role="tab" aria-selected="false" aria-controls="causas" value="causas"><span class="aq-k">6</span>Causas y acciones</button>
+    <button class="aq-tab" role="tab" aria-selected="false" aria-controls="conclusiones" value="conclusiones"><span class="aq-k">7</span>Conclusiones y recomendaciones</button>
   </nav>
 
   <!-- ===================== 1. RESUMEN ===================== -->
@@ -185,7 +204,7 @@ window.dash = (function () {
       <div class="aq-card aq-kpi" id="kpi-cpk" data-embeddable>
         <div class="aq-kl">Cpk del volumen</div>
         <div class="aq-kv"><span data-draw="n" data-source="capacidad" data-field="cpk" data-where="caso=Volumen I">—</span><span class="aq-arrow">→</span><span class="aq-good" data-draw="n" data-source="capacidad" data-field="cpk" data-where="caso=Volumen II">—</span></div>
-        <p class="aq-cap">Antes → después del ajuste. De no capaz a marginal; la meta es 1,33.</p>
+        <p class="aq-cap">Antes → después del ajuste. De no capaz a aceptable; la meta es 1,33.</p>
       </div>
       <div class="aq-card aq-kpi" id="kpi-fuera" data-embeddable>
         <div class="aq-kl">Botellas fuera de 495–505 ml</div>
@@ -202,7 +221,7 @@ window.dash = (function () {
     <div class="aq-card" id="historia">
       <h3>Etapas del estudio</h3>
       <div class="aq-steps">
-        <div class="aq-step"><b>1. Medición</b><span>Tres variables principales y dos complementarias, durante 5 días, con 16 muestras por día.</span></div>
+        <div class="aq-step"><b>1. Medición</b><span>Tres variables principales y dos de atributos, durante 5 días, con 16 muestras por día.</span></div>
         <div class="aq-step"><b>2. Detección</b><span>Los gráficos de control identificaron cinco causas especiales en la Fase I.</span></div>
         <div class="aq-step"><b>3. Corrección</b><span>Reparación de la bomba, recalibración de la válvula 3 y velocidad fija de 20 botellas/min.</span></div>
         <div class="aq-step"><b>4. Verificación</b><span>En la Fase II el proceso se mantuvo bajo control, con menor variación y mayor capacidad.</span></div>
@@ -211,14 +230,14 @@ window.dash = (function () {
 
     <div class="aq-card" id="conclusion">
       <h3>Conclusión general</h3>
-      <p class="aq-take" style="margin:0;font-size:15px">El proceso de llenado quedó bajo control estadístico y mejoró de forma importante con las acciones aplicadas. Su capacidad pasó de no capaz a marginal; para alcanzar la meta de Cpk ≥ 1,33 falta recentrar el volumen en 500 ml.</p>
+      <p class="aq-take" style="margin:0;font-size:15px">El proceso de llenado quedó bajo control estadístico y mejoró de forma importante con las acciones aplicadas. Su capacidad pasó de no capaz a aceptable; para alcanzar la meta de Cpk ≥ 1,33 falta recentrar el volumen en 500 ml.</p>
     </div>
   </section>
 
   <!-- ===================== 2. VARIABLES ===================== -->
   <section class="aq-sec" id="variables" role="tabpanel" hidden>
     <h2 class="aq-h2">Variables y datos</h2>
-    <p class="aq-lead">El estudio usa <b>tres variables principales</b>, continuas y medidas en la llenadora: el <b>volumen de llenado</b>, que es la característica crítica de calidad, y la <b>presión del tanque</b> y la <b>velocidad de la línea</b>, que son las variables de proceso que determinan el volumen. Se añaden <b>dos variables complementarias</b> de atributos, obtenidas de la inspección visual del producto terminado: no reemplazan a las principales, sino que confirman en la botella final los efectos de las causas detectadas en ellas (por ejemplo, el nivel bajo causado por la caída de presión).</p>
+    <p class="aq-lead">El estudio usa <b>tres variables principales</b>, continuas y medidas en la llenadora: el <b>volumen de llenado</b>, que es la característica crítica de calidad, y la <b>presión del tanque</b> y la <b>velocidad de la línea</b>, que son las variables de proceso que determinan el volumen. Se añaden <b>dos variables de atributos</b>, obtenidas de la inspección visual del producto terminado, que confirman en la botella final los efectos de las causas detectadas en las variables principales.</p>
     <div class="aq-card" id="tabla-variables">
       <h3>Variables de estudio</h3>
       <div class="aq-tw"><table>
@@ -228,9 +247,9 @@ window.dash = (function () {
           <tr><td>V1</td><td><b>Volumen de llenado</b> (ml)</td><td><span class="aq-pill main">Principal</span><br><span class="aq-cap">Característica de calidad</span></td><td>Continua</td><td>Balanza de 0,1 g: 1 botella por válvula cada hora (n = 5)</td><td>495 – 505 ml</td><td>X-barra y R · EWMA</td></tr>
           <tr><td>V2</td><td><b>Presión del tanque</b> (bar)</td><td><span class="aq-pill main">Principal</span><br><span class="aq-cap">Variable de proceso</span></td><td>Continua</td><td>Manómetro, cada 30 min (n = 1)</td><td>1,30 – 1,70 bar</td><td>I-MR</td></tr>
           <tr><td>V3</td><td><b>Velocidad de la línea</b> (bot/min)</td><td><span class="aq-pill main">Principal</span><br><span class="aq-cap">Variable de proceso</span></td><td>Continua</td><td>Contador de la llenadora, cada 30 min (n = 1)</td><td>18 – 22 bot/min</td><td>I-MR</td></tr>
-          <tr><td colspan="7" style="font-weight:600;background:var(--aq-line)">Variables complementarias (atributos, inspección visual del producto terminado)</td></tr>
-          <tr><td>V4</td><td><b>Botellas no conformes</b></td><td><span class="aq-pill comp">Complementaria</span><br><span class="aq-cap">Atributo</span></td><td>Atributo</td><td>Inspección visual de 40 a 60 botellas por hora</td><td>Meta ≤ 3 %</td><td>p (límites variables)</td></tr>
-          <tr><td>V5</td><td><b>Defectos menores</b></td><td><span class="aq-pill comp">Complementaria</span><br><span class="aq-cap">Atributo</span></td><td>Atributo</td><td>Conteo de defectos en 25 botellas por hora</td><td>Muestra fija de 25</td><td>c</td></tr>
+          <tr><td colspan="7" style="font-weight:600;background:var(--aq-line)">Variables de atributos (inspección visual del producto terminado)</td></tr>
+          <tr><td>V4</td><td><b>Botellas no conformes</b></td><td><span class="aq-pill comp">Atributo</span><br><span class="aq-cap">Inspección visual</span></td><td>Atributo</td><td>Inspección visual de 40 a 60 botellas por hora</td><td>Meta ≤ 3 %</td><td>p (límites variables)</td></tr>
+          <tr><td>V5</td><td><b>Defectos menores</b></td><td><span class="aq-pill comp">Atributo</span><br><span class="aq-cap">Inspección visual</span></td><td>Atributo</td><td>Conteo de defectos en 25 botellas por hora</td><td>Muestra fija de 25</td><td>c</td></tr>
         </tbody>
       </table></div>
     </div>
@@ -248,23 +267,22 @@ window.dash = (function () {
 
     <div class="aq-grid2">
       <div class="aq-card" id="porque-complementarias">
-        <h3>¿Por qué se incluyen las variables complementarias?</h3>
-        <p class="aq-cap">El estudio parte de tres variables originales de la etapa de llenado: volumen, presión y velocidad. Se añadieron V4 y V5 por cuatro razones:</p>
+        <h3>¿Por qué se incluyen las variables de atributos?</h3>
         <ul class="aq-list">
-          <li>El problema nació de reclamos por botellas con <b>nivel visiblemente bajo</b>, un defecto que el cliente ve en la botella terminada; V4 lo mide directamente.</li>
-          <li>La <b>inspección visual ya se hacía</b> en la planta después del tapado, aunque sin registros: obtener estos datos no exige instrumentos ni personal adicional.</li>
-          <li>Permiten <b>verificar en el producto final</b> los efectos de las causas detectadas en las variables principales (la caída de presión y la válvula 3 también aparecen como botellas de nivel bajo).</li>
-          <li>Completan el control estadístico con <b>gráficos por atributos</b> (p y c).</li>
+          <li><b>Origen del problema:</b> los reclamos fueron por botellas con nivel bajo visible.</li>
+          <li><b>Datos disponibles:</b> la inspección visual ya se hacía en la planta.</li>
+          <li><b>Verificación:</b> confirman en la botella final las causas vistas en las variables principales.</li>
+          <li><b>Método completo:</b> permiten aplicar los gráficos por atributos (p y c).</li>
         </ul>
       </div>
       <div class="aq-card" id="porque-menor">
-        <h3>¿Por qué son de menor importancia?</h3>
+        <h3>¿Por qué tienen menor importancia?</h3>
         <ul class="aq-list">
-          <li><b>No miden la característica crítica</b>, sino sus consecuencias: el defecto se detecta cuando ya ocurrió, mientras que las variables principales permiten anticiparlo y corregir la causa en la llenadora.</li>
-          <li>Los datos por atributos <b>dan menos información</b> (bien o mal, o un conteo), requieren muestras más grandes y <b>no permiten calcular índices de capacidad</b>.</li>
-          <li>Parte de lo que registran, como <b>tapas y etiquetas</b>, corresponde a etapas posteriores al llenado, que es el alcance del estudio.</li>
+          <li><b>Miden consecuencias,</b> no la característica crítica: detectan el defecto cuando ya ocurrió.</li>
+          <li><b>Dan menos información</b> que una medición y no permiten calcular el Cpk.</li>
+          <li><b>Incluyen etapas posteriores</b> al llenado, como el tapado y el etiquetado.</li>
         </ul>
-        <p class="aq-say">Las decisiones se toman con las tres variables principales; las complementarias se usan como apoyo y verificación.</p>
+        <p class="aq-say">Las decisiones se toman con las tres variables principales: volumen, presión y velocidad.</p>
       </div>
     </div>
 
@@ -313,7 +331,6 @@ window.dash = (function () {
       <h3>Volumen por válvula, antes y después del ajuste</h3>
       <p class="aq-cap">Cada caja muestra el 50 % central de las botellas de esa válvula; la línea es la mediana y el punto, la media. Las líneas rojas son 495 y 505 ml.</p>
       <div class="aq-chart" data-draw="valvulas" data-source="valvulas"></div>
-      <div class="aq-leg"><span><i style="border-color:var(--aq-red)"></i>Fase I (antes)</span><span><i style="border-color:var(--aq-blue)"></i>Fase II (después)</span></div>
       <p class="aq-say">La estratificación por válvula identifica el origen del sobrellenado: la válvula 3 llenaba en promedio <span class="aq-n" data-draw="n" data-source="indicadores" data-field="valor" data-where="clave=v3_media_f1">—</span> ml, unos 2 ml más que las demás. Tras su recalibración bajó a <span class="aq-n" data-draw="n" data-source="indicadores" data-field="valor" data-where="clave=v3_media_f2">—</span> ml y las cinco válvulas no presentan diferencias significativas (ANOVA, p = <span class="aq-n" data-draw="n" data-source="indicadores" data-field="valor" data-where="clave=anova_f2">—</span>).</p>
     </div>
     <div class="aq-card" id="dispersion-card" data-embeddable>
@@ -424,7 +441,7 @@ window.dash = (function () {
   <!-- ===================== 5. CAPACIDAD ===================== -->
   <section class="aq-sec" id="capacidad" role="tabpanel" hidden>
     <h2 class="aq-h2">Capacidad: ¿el proceso cabe en 495–505 ml?</h2>
-    <p class="aq-lead"><b>Cp</b> mide si el ancho del proceso cabe en la tolerancia; <b>Cpk</b> además castiga si no está centrado. Cpk menor que 1 es no capaz, entre 1 y 1,33 marginal y desde 1,33 capaz.</p>
+    <p class="aq-lead"><b>Cp</b> mide si el ancho del proceso cabe en la tolerancia; <b>Cpk</b> además castiga si no está centrado. Cpk menor que 1 es no capaz, entre 1 y 1,33 aceptable y desde 1,33 capaz.</p>
     <div class="aq-card" id="hist-card" data-embeddable>
       <h3>Histogramas del volumen con los límites de especificación</h3>
       <div class="aq-chart" data-draw="hist" data-source="botellas"></div>
@@ -432,8 +449,8 @@ window.dash = (function () {
     </div>
     <div class="aq-grid2">
       <div class="aq-card" id="forest-card" data-embeddable>
-        <h3>Cpk con su intervalo bootstrap del 95 %</h3>
-        <p class="aq-cap">2 000 remuestras de subgrupos completos. Las franjas marcan las zonas no capaz, marginal y capaz.</p>
+        <h3>Cpk del volumen con su intervalo bootstrap del 95 %</h3>
+        <p class="aq-cap">2 000 remuestras de subgrupos completos. Las franjas marcan las zonas no capaz, aceptable y capaz.</p>
         <div class="aq-chart sm" data-draw="forest" data-source="capacidad"></div>
         <p class="aq-say">La mejora es significativa, pues el intervalo de la Fase II queda por encima de 1; sin embargo, no permite asegurar que se alcance la meta de 1,33.</p>
       </div>
@@ -461,7 +478,62 @@ window.dash = (function () {
     </div>
     <div class="aq-card" id="ishikawa">
       <h3>Diagrama de causa y efecto (6M): botellas fuera de 495–505 ml</h3>
-      <p class="aq-cap">Con borde rojo, las categorías donde se encontraron causas reales.</p>
+      <p class="aq-cap">En rojo, las categorías y causas donde se encontraron causas reales.</p>
+      <div class="aq-fishwrap">
+        <svg class="aq-fish" viewBox="0 0 1100 460" role="img" aria-label="Diagrama de Ishikawa (6M) del efecto botellas fuera de 495 a 505 ml: las causas reales están en máquina, método y material">
+        <line x1="40" y1="230" x2="882" y2="230" class="sp"/>
+        <path d="M882 223 L898 230 L882 237 Z" class="ar"/>
+        <rect x="902" y="182" width="188" height="96" rx="8" class="hd"/>
+        <text x="996" y="224" text-anchor="middle" class="ht">Botellas fuera</text>
+        <text x="996" y="246" text-anchor="middle" class="ht">de 495–505 ml</text>
+        <line x1="210" y1="62" x2="330" y2="230" class="bn hit"/>
+        <rect x="148" y="29" width="124" height="26" rx="6" class="cb hit"/>
+        <text x="210" y="47" text-anchor="middle" class="ct hit">Máquina</text>
+        <line x1="226" y1="104" x2="240" y2="104" class="tk hit"/>
+        <text x="222" y="108" text-anchor="end" class="cx hit">Válvula 3 descalibrada</text>
+        <line x1="256" y1="146" x2="270" y2="146" class="tk hit"/>
+        <text x="252" y="150" text-anchor="end" class="cx hit">Obstrucción de válvula</text>
+        <line x1="286" y1="188" x2="300" y2="188" class="tk hit"/>
+        <text x="282" y="192" text-anchor="end" class="cx hit">Bomba con caídas de presión</text>
+        <line x1="465" y1="62" x2="585" y2="230" class="bn hit"/>
+        <rect x="403" y="29" width="124" height="26" rx="6" class="cb hit"/>
+        <text x="465" y="47" text-anchor="middle" class="ct hit">Método</text>
+        <line x1="481" y1="104" x2="495" y2="104" class="tk hit"/>
+        <text x="477" y="108" text-anchor="end" class="cx hit">Velocidad subida por pedidos</text>
+        <line x1="511" y1="146" x2="525" y2="146" class="tk"/>
+        <text x="507" y="150" text-anchor="end" class="cx">Sin procedimiento de ajuste</text>
+        <line x1="541" y1="188" x2="555" y2="188" class="tk"/>
+        <text x="537" y="192" text-anchor="end" class="cx">Muestreo no estandarizado</text>
+        <line x1="720" y1="62" x2="840" y2="230" class="bn"/>
+        <rect x="658" y="29" width="124" height="26" rx="6" class="cb"/>
+        <text x="720" y="47" text-anchor="middle" class="ct">Mano de obra</text>
+        <line x1="746" y1="118" x2="760" y2="118" class="tk"/>
+        <text x="742" y="122" text-anchor="end" class="cx">Operario nuevo sin capacitación</text>
+        <line x1="786" y1="174" x2="800" y2="174" class="tk"/>
+        <text x="782" y="178" text-anchor="end" class="cx">Ajustes «a ojo»</text>
+        <line x1="210" y1="398" x2="330" y2="230" class="bn hit"/>
+        <rect x="148" y="409" width="124" height="26" rx="6" class="cb hit"/>
+        <text x="210" y="427" text-anchor="middle" class="ct hit">Material</text>
+        <line x1="236" y1="342" x2="250" y2="342" class="tk"/>
+        <text x="232" y="346" text-anchor="end" class="cx">Botellas PET de distinto proveedor</text>
+        <line x1="276" y1="286" x2="290" y2="286" class="tk hit"/>
+        <text x="272" y="290" text-anchor="end" class="cx hit">Tapas con rebaba</text>
+        <line x1="465" y1="398" x2="585" y2="230" class="bn"/>
+        <rect x="403" y="409" width="124" height="26" rx="6" class="cb"/>
+        <text x="465" y="427" text-anchor="middle" class="ct">Medición</text>
+        <line x1="491" y1="342" x2="505" y2="342" class="tk"/>
+        <text x="487" y="346" text-anchor="end" class="cx">Balanza sin verificar</text>
+        <line x1="531" y1="286" x2="545" y2="286" class="tk"/>
+        <text x="527" y="290" text-anchor="end" class="cx">Tara del envase no actualizada</text>
+        <line x1="720" y1="398" x2="840" y2="230" class="bn"/>
+        <rect x="658" y="409" width="124" height="26" rx="6" class="cb"/>
+        <text x="720" y="427" text-anchor="middle" class="ct">Medio ambiente</text>
+        <line x1="746" y1="342" x2="760" y2="342" class="tk"/>
+        <text x="742" y="346" text-anchor="end" class="cx">Temperatura del agua variable</text>
+        <line x1="786" y1="286" x2="800" y2="286" class="tk"/>
+        <text x="782" y="290" text-anchor="end" class="cx">Cortes de energía</text>
+        </svg>
+      </div>
       <div class="aq-ishi">
         <div class="hit"><b>Máquina</b>Válvula 3 descalibrada · obstrucción de válvula · bomba con caídas de presión</div>
         <div class="hit"><b>Método</b>Velocidad subida por pedidos · sin procedimiento de ajuste · muestreo no estandarizado</div>
@@ -470,6 +542,21 @@ window.dash = (function () {
         <div><b>Medición</b>Balanza sin verificar · tara del envase no actualizada</div>
         <div><b>Medio ambiente</b>Temperatura del agua variable · cortes de energía</div>
       </div>
+    </div>
+  </section>
+
+  <!-- ===================== 7. CONCLUSIONES Y RECOMENDACIONES ===================== -->
+  <section class="aq-sec" id="conclusiones" role="tabpanel" hidden>
+    <h2 class="aq-h2">Conclusiones y recomendaciones</h2>
+    <div class="aq-card" id="conclusiones-lista">
+      <h3>Conclusiones</h3>
+      <ol class="aq-list">
+        <li>El llenado se describió con tres variables principales (volumen, presión y velocidad) y dos de atributos (botellas no conformes y defectos menores).</li>
+        <li>Los gráficos X-barra y R, EWMA, I-MR, p y c detectaron cinco causas especiales, todas con explicación en la planta.</li>
+        <li>Al excluir esos puntos, el proceso fue estable en la Fase I y se mantuvo bajo control en la Fase II.</li>
+        <li>El volumen pasó de no capaz (Cpk <span class="aq-n" data-draw="n" data-source="capacidad" data-field="cpk" data-where="caso=Volumen I">—</span>) a aceptable (Cpk <span class="aq-n" data-draw="n" data-source="capacidad" data-field="cpk" data-where="caso=Volumen II">—</span>). La presión es capaz y la velocidad pasó a capaz.</li>
+        <li>El proceso está bajo control y mejoró, pero aún no llega a Cpk ≥ 1,33: falta centrar el volumen en 500 ml.</li>
+      </ol>
     </div>
     <div class="aq-card" id="recomendaciones">
       <h3>Recomendaciones</h3>
@@ -587,7 +674,7 @@ dash.draw("captabla", (tb) => {
     const tr = document.createElement("tr");
     [[d.caso, ""], [AQ.fmt(d.cp, 2), "num"], [AQ.fmt(d.cpk, 2), "num"], [AQ.fmt(d.ppk, 2), "num"], [AQ.fmt(d.ppm, 0), "num"]].forEach(([c, k]) => { const td = document.createElement("td"); td.textContent = c; if (k) td.className = k; tr.append(td); });
     const td = document.createElement("td"); const s = document.createElement("span"); const c = +d.cpk;
-    s.className = "aq-pill " + (c < 1 ? "bad" : c < 1.33 ? "warn" : "ok"); s.textContent = c < 1 ? "No capaz" : c < 1.33 ? "Marginal" : "Capaz";
+    s.className = "aq-pill " + (c < 1 ? "bad" : c < 1.33 ? "warn" : "ok"); s.textContent = c < 1 ? "No capaz" : c < 1.33 ? "Aceptable" : "Capaz";
     td.append(s); tr.append(td); tb.append(tr);
   });
 });
@@ -640,29 +727,35 @@ dash.draw("pareto", (el) => {
 dash.draw("valvulas", (el) => {
   if (!AQ.ok("valvulas")) { AQ.placeholder(el, ["botellas"]); return; }
   const data = dash.data("valvulas").data;
-  const h = 300, m = {t: 14, r: 16, b: 34, l: 48};
-  const {svg, w} = AQ.svg(el, h, "Diagramas de caja del volumen por válvula, Fase I y Fase II");
-  const iw = w - m.l - m.r, ih = h - m.t - m.b;
-  const g = svg.append("g").attr("transform", `translate(${m.l},${m.t})`);
-  const x = d3.scaleBand().domain(["V1", "V2", "V3", "V4", "V5"]).range([0, iw]).padding(0.2);
-  const xf = d3.scaleBand().domain(["I", "II"]).range([0, x.bandwidth()]).padding(0.18);
-  const y = d3.scaleLinear().domain([d3.min(data, (d) => d.min) - 1, Math.max(507, d3.max(data, (d) => d.max) + 1)]).range([ih, 0]);
-  g.append("g").attr("class", "grid").call(d3.axisLeft(y).ticks(6).tickSize(-iw).tickFormat(""));
-  g.append("g").attr("class", "axis").call(d3.axisLeft(y).ticks(6));
-  g.append("g").attr("class", "axis").attr("transform", `translate(0,${ih})`).call(d3.axisBottom(x).tickFormat((d) => "Válvula " + d.slice(1)));
-  [495, 505].forEach((v) => g.append("line").attr("x1", 0).attr("x2", iw).attr("y1", y(v)).attr("y2", y(v)).style("stroke", "var(--aq-red)").style("stroke-dasharray", "5 3"));
-  g.append("line").attr("x1", 0).attr("x2", iw).attr("y1", y(500)).attr("y2", y(500)).style("stroke", "var(--cds-chart-reference,#999)");
-  const color = (f) => (f === "I" ? "var(--aq-red)" : "var(--aq-blue)");
-  const bx = g.selectAll("g.bx").data(data).join("g").attr("transform", (d) => `translate(${x(d.valvula) + xf(d.fase)},0)`);
-  const bw = xf.bandwidth();
-  bx.append("line").attr("x1", bw / 2).attr("x2", bw / 2).attr("y1", (d) => y(d.min)).attr("y2", (d) => y(d.max)).style("stroke", (d) => color(d.fase));
-  bx.append("rect").attr("width", bw).attr("y", (d) => y(d.q3)).attr("height", (d) => Math.max(1, y(d.q1) - y(d.q3))).attr("rx", 2).style("fill", (d) => `color-mix(in srgb, ${color(d.fase)} 18%, transparent)`).style("stroke", (d) => color(d.fase));
-  bx.append("line").attr("x1", 0).attr("x2", bw).attr("y1", (d) => y(d.mediana)).attr("y2", (d) => y(d.mediana)).style("stroke", (d) => color(d.fase)).style("stroke-width", 2);
-  bx.append("circle").attr("cx", bw / 2).attr("cy", (d) => y(d.media)).attr("r", 3.5).style("fill", "var(--color-bg,#fff)").style("stroke", (d) => color(d.fase)).style("stroke-width", 2);
+  el.replaceChildren();
+  const W = Math.max(280, el.clientWidth), two = W >= 640, pw = two ? W / 2 : W, h = 290;
+  const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${two ? h : 2 * h}`).attr("height", two ? h : 2 * h).attr("role", "img")
+    .attr("aria-label", "Diagramas de caja del volumen por válvula: Fase I a la izquierda y Fase II a la derecha");
+  const lo = Math.min(493, d3.min(data, (d) => d.min) - 0.5), hi = Math.max(507, d3.max(data, (d) => d.max) + 0.5);
   const tip = AQ.tip(el);
-  bx.append("rect").attr("width", bw).attr("y", 0).attr("height", ih).style("fill", "transparent")
-    .on("mousemove", (ev, d) => { const [px, py] = d3.pointer(ev, el); AQ.showTip(el, tip, ["Válvula " + d.valvula.slice(1) + " · Fase " + d.fase, "Media: " + AQ.fmt(d.media, 2) + " ml", "Mediana: " + AQ.fmt(d.mediana, 1) + " ml", "Mín–máx: " + AQ.fmt(d.min, 1) + " – " + AQ.fmt(d.max, 1) + " ml", d.n + " botellas"], px, py); })
-    .on("mouseleave", () => AQ.hideTip(tip));
+  [["I", "Fase I (antes del ajuste)", "var(--aq-red)"], ["II", "Fase II (después del ajuste)", "var(--aq-blue)"]].forEach(([f, titulo, color], i) => {
+    const rows = data.filter((d) => d.fase === f);
+    const m = {t: 28, r: 14, b: 30, l: 46}, iw = pw - m.l - m.r, ih = h - m.t - m.b;
+    const g = svg.append("g").attr("transform", `translate(${(two ? i * pw : 0) + m.l},${(two ? 0 : i * h) + m.t})`);
+    const x = d3.scaleBand().domain(["V1", "V2", "V3", "V4", "V5"]).range([0, iw]).padding(0.35);
+    const y = d3.scaleLinear().domain([lo, hi]).range([ih, 0]);
+    g.append("text").attr("x", 0).attr("y", -12).style("font-size", "13px").style("font-weight", 600).style("fill", color).text(titulo);
+    g.append("g").attr("class", "grid").call(d3.axisLeft(y).ticks(6).tickSize(-iw).tickFormat(""));
+    g.append("g").attr("class", "axis").call(d3.axisLeft(y).ticks(6));
+    g.append("g").attr("class", "axis").attr("transform", `translate(0,${ih})`).call(d3.axisBottom(x).tickFormat((d) => "Válvula " + d.slice(1)));
+    [495, 505].forEach((v) => g.append("line").attr("x1", 0).attr("x2", iw).attr("y1", y(v)).attr("y2", y(v)).style("stroke", "var(--aq-red)").style("stroke-dasharray", "5 3"));
+    g.append("line").attr("x1", 0).attr("x2", iw).attr("y1", y(500)).attr("y2", y(500)).style("stroke", "var(--cds-chart-reference,#999)");
+    const bw = x.bandwidth();
+    const bx = g.selectAll("g.bx").data(rows).join("g").attr("transform", (d) => `translate(${x(d.valvula)},0)`);
+    bx.append("line").attr("x1", bw / 2).attr("x2", bw / 2).attr("y1", (d) => y(d.min)).attr("y2", (d) => y(d.max)).style("stroke", color);
+    bx.append("rect").attr("width", bw).attr("y", (d) => y(d.q3)).attr("height", (d) => Math.max(1, y(d.q1) - y(d.q3))).attr("rx", 2)
+      .style("fill", (d) => (f === "I" && d.valvula === "V3" ? `color-mix(in srgb, ${color} 40%, transparent)` : `color-mix(in srgb, ${color} 16%, transparent)`)).style("stroke", color);
+    bx.append("line").attr("x1", 0).attr("x2", bw).attr("y1", (d) => y(d.mediana)).attr("y2", (d) => y(d.mediana)).style("stroke", color).style("stroke-width", 2);
+    bx.append("circle").attr("cx", bw / 2).attr("cy", (d) => y(d.media)).attr("r", 3.5).style("fill", "var(--color-bg,#fff)").style("stroke", color).style("stroke-width", 2);
+    bx.append("rect").attr("width", bw).attr("y", 0).attr("height", ih).style("fill", "transparent")
+      .on("mousemove", (ev, d) => { const [px, py] = d3.pointer(ev, el); AQ.showTip(el, tip, ["Válvula " + d.valvula.slice(1) + " · Fase " + d.fase, "Media: " + AQ.fmt(d.media, 2) + " ml", "Mediana: " + AQ.fmt(d.mediana, 1) + " ml", "Mín–máx: " + AQ.fmt(d.min, 1) + " – " + AQ.fmt(d.max, 1) + " ml", d.n + " botellas"], px, py); })
+      .on("mouseleave", () => AQ.hideTip(tip));
+  });
 });
 
 /* ---------- Dispersión ---------- */
@@ -830,14 +923,14 @@ dash.draw("hist", (el) => {
 /* ---------- Intervalos de Cpk ---------- */
 dash.draw("forest", (el) => {
   if (!AQ.ok("capacidad")) { AQ.placeholder(el, ["capacidad"]); return; }
-  const rows = dash.data("capacidad").data.map((d) => ({caso: d.caso, cpk: +d.cpk, lo: AQ.num(d.cpk_ic_inf), hi: AQ.num(d.cpk_ic_sup)}));
+  const rows = dash.data("capacidad").data.filter((d) => d.caso.startsWith("Volumen")).map((d) => ({caso: d.caso, cpk: +d.cpk, lo: AQ.num(d.cpk_ic_inf), hi: AQ.num(d.cpk_ic_sup)}));
   const h = 40 + rows.length * 34, m = {t: 24, r: 20, b: 30, l: 96};
-  const {svg, w} = AQ.svg(el, h, "Cpk de cada variable y fase, con su intervalo bootstrap del 95 % para el volumen");
+  const {svg, w} = AQ.svg(el, h, "Cpk del volumen en la Fase I y la Fase II, con su intervalo bootstrap del 95 %");
   const iw = w - m.l - m.r, ih = h - m.t - m.b;
   const g = svg.append("g").attr("transform", `translate(${m.l},${m.t})`);
   const x = d3.scaleLinear().domain([0.4, 2]).range([0, iw]);
   const y = d3.scaleBand().domain(rows.map((d) => d.caso)).range([0, ih]).padding(0.3);
-  [[0.4, 1, "var(--aq-bad)", "No capaz"], [1, 1.33, "var(--aq-warn)", "Marginal"], [1.33, 2, "var(--aq-ok)", "Capaz"]].forEach(([a, b, c, t]) => {
+  [[0.4, 1, "var(--aq-bad)", "No capaz"], [1, 1.33, "var(--aq-warn)", "Aceptable"], [1.33, 2, "var(--aq-ok)", "Capaz"]].forEach(([a, b, c, t]) => {
     g.append("rect").attr("x", x(a)).attr("width", x(b) - x(a)).attr("height", ih).style("fill", `color-mix(in srgb, ${c} 10%, transparent)`);
     g.append("text").attr("x", (x(a) + x(b)) / 2).attr("y", -8).attr("text-anchor", "middle").style("font-size", "11px").style("fill", c).text(t);
   });
